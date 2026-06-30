@@ -2,6 +2,7 @@
 
 ## Data Flow
 
+``` text
 Raw CSV Files
    ↓
 Raw Databricks Tables
@@ -13,6 +14,7 @@ Silver Cleaned Tables
 Gold Analytics Tables
    ↓
 Databricks Dashboard
+```
 
 ## Source Tables
 
