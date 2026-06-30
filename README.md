@@ -204,7 +204,10 @@ uk-road-safety-databricks-lakehouse/
 │
 ├── dashboards/
 │   ├── uk_road_safety_dashboard.pdf
-│   └── dashboard_screenshot.png
+│   └── 1.png
+│   └── 2.png
+│   └── 3.png
+│   └── 4.png
 │
 ├── docs/
 │   ├── architecture_diagram.png
@@ -212,9 +215,8 @@ uk-road-safety-databricks-lakehouse/
 │   └── project_summary.md
 │
 └── sample_data/
-    ├── sample_collisions_2024.csv
-    ├── sample_vehicles_2024.csv
-    └── sample_casualties_2024.csv
+    └── sample_collisions_2024.csv
+
 ```
 
 ---
