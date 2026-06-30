@@ -203,7 +203,7 @@ uk-road-safety-databricks-lakehouse/
 │   └── 05_dashboard_queries.sql
 │
 ├── dashboards/
-│   ├── uk_road_safety_dashboard.pdf
+│   ├── UK Road Safety Analytics Dashboard.lvdash.json
 │   └── 1.png
 │   └── 2.png
 │   └── 3.png
