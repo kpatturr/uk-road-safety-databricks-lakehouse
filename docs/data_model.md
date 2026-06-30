@@ -70,11 +70,13 @@ Gold tables are dashboard-ready analytical tables.
 
 The dashboard reads from Gold tables only.
 
+``` text
 Gold Tables
    ↓
 Dashboard SQL Datasets
    ↓
 KPI Cards, Charts and Tables
+```
 
 ## Design Notes
 
