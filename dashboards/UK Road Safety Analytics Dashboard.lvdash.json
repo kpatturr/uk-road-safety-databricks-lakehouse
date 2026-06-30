@@ -1,0 +1,1294 @@
+{
+  "datasets": [
+    {
+      "name": "a7b08f71",
+      "displayName": "kpi_summary",
+      "queryLines": [
+        "SELECT\r\n",
+        "  total_collisions,\r\n",
+        "  total_casualties,\r\n",
+        "  total_vehicles_involved,\r\n",
+        "  fatal_collisions,\r\n",
+        "  serious_collisions,\r\n",
+        "  slight_collisions,\r\n",
+        "  avg_casualties_per_collision,\r\n",
+        "  avg_vehicles_per_collision\r\n",
+        "FROM workspace.road_safety_project.gold_kpi_summary;"
+      ],
+      "catalog": "workspace",
+      "schema": "road_safety_project"
+    },
+    {
+      "name": "a2afe99e",
+      "displayName": "monthly_collision_trend",
+      "queryLines": [
+        "SELECT\r\n",
+        "  month_start,\r\n",
+        "  severity_label,\r\n",
+        "  collision_count,\r\n",
+        "  casualty_count\r\n",
+        "FROM workspace.road_safety_project.gold_monthly_collision_trend\r\n",
+        "ORDER BY month_start, severity_label;"
+      ],
+      "catalog": "workspace",
+      "schema": "road_safety_project"
+    },
+    {
+      "name": "30f24b1f",
+      "displayName": "severity_distribution",
+      "queryLines": [
+        "SELECT\r\n",
+        "  severity_label,\r\n",
+        "  SUM(collision_count) AS collision_count\r\n",
+        "FROM workspace.road_safety_project.gold_monthly_collision_trend\r\n",
+        "GROUP BY severity_label\r\n",
+        "ORDER BY collision_count DESC;"
+      ]
+    },
+    {
+      "name": "9b99a006",
+      "displayName": "collision_by_hour",
+      "queryLines": [
+        "SELECT\r\n",
+        "  collision_hour,\r\n",
+        "  SUM(collision_count) AS collision_count\r\n",
+        "FROM workspace.road_safety_project.gold_time_patterns\r\n",
+        "GROUP BY collision_hour\r\n",
+        "ORDER BY collision_hour;"
+      ],
+      "catalog": "workspace",
+      "schema": "road_safety_project"
+    },
+    {
+      "name": "1811e8ba",
+      "displayName": "collision_by_day",
+      "queryLines": [
+        "SELECT\r\n",
+        "  day_of_week,\r\n",
+        "  day_name,\r\n",
+        "  SUM(collision_count) AS collision_count\r\n",
+        "FROM workspace.road_safety_project.gold_time_patterns\r\n",
+        "GROUP BY day_of_week, day_name\r\n",
+        "ORDER BY day_of_week;"
+      ],
+      "catalog": "workspace",
+      "schema": "road_safety_project"
+    },
+    {
+      "name": "8df9f6a3",
+      "displayName": "vehicle_group_risk",
+      "queryLines": [
+        "SELECT\r\n",
+        "  vehicle_group,\r\n",
+        "  severity_label,\r\n",
+        "  SUM(collisions_involving_vehicle_type) AS collision_count\r\n",
+        "FROM workspace.road_safety_project.gold_vehicle_risk\r\n",
+        "GROUP BY\r\n",
+        "  vehicle_group,\r\n",
+        "  severity_label\r\n",
+        "ORDER BY collision_count DESC;"
+      ],
+      "catalog": "workspace",
+      "schema": "road_safety_project"
+    },
+    {
+      "name": "48fdf9f3",
+      "displayName": "casualty_type_analysis",
+      "queryLines": [
+        "SELECT\r\n",
+        "  casualty_type,\r\n",
+        "  casualty_severity_label,\r\n",
+        "  SUM(casualty_count) AS casualty_count\r\n",
+        "FROM workspace.road_safety_project.gold_casualty_analysis\r\n",
+        "GROUP BY\r\n",
+        "  casualty_type,\r\n",
+        "  casualty_severity_label\r\n",
+        "ORDER BY casualty_count DESC;"
+      ],
+      "catalog": "workspace",
+      "schema": "road_safety_project"
+    },
+    {
+      "name": "92a6932a",
+      "displayName": "top_local_authorities",
+      "queryLines": [
+        "SELECT\r\n",
+        "  location_area_code AS local_authority_code,\r\n",
+        "  SUM(collision_count) AS collision_count,\r\n",
+        "  SUM(casualty_count) AS casualty_count\r\n",
+        "FROM workspace.road_safety_project.gold_location_risk\r\n",
+        "GROUP BY location_area_code\r\n",
+        "ORDER BY collision_count DESC\r\n",
+        "LIMIT 15;"
+      ],
+      "catalog": "workspace",
+      "schema": "road_safety_project"
+    },
+    {
+      "name": "b17c1d4b",
+      "displayName": "data_quality_results",
+      "queryLines": [
+        "SELECT\r\n",
+        "  table_name,\r\n",
+        "  check_name,\r\n",
+        "  failed_records\r\n",
+        "FROM workspace.road_safety_project.gold_data_quality_results\r\n",
+        "ORDER BY failed_records DESC;"
+      ],
+      "catalog": "workspace",
+      "schema": "road_safety_project"
+    }
+  ],
+  "pages": [
+    {
+      "name": "6ab465f6",
+      "displayName": "UK Road Safety Analytics Dashboard",
+      "layout": [
+        {
+          "widget": {
+            "name": "t",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a7b08f71",
+                  "fields": [
+                    {
+                      "name": "sum(total_collisions)",
+                      "expression": "SUM(`total_collisions`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "showDescription": false,
+                "title": "Total Collisions",
+                "headerAlignment": "center"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(total_collisions)",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "total-casualties",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a7b08f71",
+                  "fields": [
+                    {
+                      "name": "sum(total_casualties)",
+                      "expression": "SUM(`total_casualties`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "showDescription": false,
+                "title": "Total Casualties",
+                "headerAlignment": "center"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(total_casualties)",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "vehicles-involved",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a7b08f71",
+                  "fields": [
+                    {
+                      "name": "sum(total_vehicles_involved)",
+                      "expression": "SUM(`total_vehicles_involved`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "showDescription": false,
+                "title": "Vehicles Involved",
+                "headerAlignment": "center"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(total_vehicles_involved)",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "fatal-collision",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a7b08f71",
+                  "fields": [
+                    {
+                      "name": "sum(fatal_collisions)",
+                      "expression": "SUM(`fatal_collisions`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "showDescription": false,
+                "title": "Fatal Collisions",
+                "headerAlignment": "center"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(fatal_collisions)",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "serious-collisions",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a7b08f71",
+                  "fields": [
+                    {
+                      "name": "sum(serious_collisions)",
+                      "expression": "SUM(`serious_collisions`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "showDescription": false,
+                "title": "Serious Collisions",
+                "headerAlignment": "center"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(serious_collisions)",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 4,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "avg-casual",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a7b08f71",
+                  "fields": [
+                    {
+                      "name": "sum(avg_casualties_per_collision)",
+                      "expression": "SUM(`avg_casualties_per_collision`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "showDescription": false,
+                "title": "Avg Casualties / Collision",
+                "headerAlignment": "center"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(avg_casualties_per_collision)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 4,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "monthly-collision",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a2afe99e",
+                  "fields": [
+                    {
+                      "name": "severity_label",
+                      "expression": "`severity_label`"
+                    },
+                    {
+                      "name": "monthly(month_start)",
+                      "expression": "DATE_TRUNC(\"MONTH\", `month_start`)"
+                    },
+                    {
+                      "name": "sum(collision_count)",
+                      "expression": "SUM(`collision_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "title": "Monthly Collision Trend by Severity",
+                "headerAlignment": "center"
+              },
+              "mark": {
+                "size": 0.3
+              },
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "monthly(month_start)",
+                  "axis": {
+                    "hideTitle": false,
+                    "title": "Month",
+                    "hideLabels": false,
+                    "hideGrid": false
+                  },
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(collision_count)",
+                  "axis": {
+                    "title": "Collision Count"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "severity_label",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 11,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "c-1",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "30f24b1f",
+                  "fields": [
+                    {
+                      "name": "severity_label",
+                      "expression": "`severity_label`"
+                    },
+                    {
+                      "name": "sum(collision_count)",
+                      "expression": "SUM(`collision_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "title": "Collision Severity Distribution",
+                "headerAlignment": "center"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "severity_label",
+                  "axis": {
+                    "title": "Severity"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(collision_count)",
+                  "axis": {
+                    "title": "Collision Count"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 15,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "c-2",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9b99a006",
+                  "fields": [
+                    {
+                      "name": "collision_hour",
+                      "expression": "`collision_hour`"
+                    },
+                    {
+                      "name": "sum(collision_count)",
+                      "expression": "SUM(`collision_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "title": "Collision by Hour of Day",
+                "headerAlignment": "center"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "collision_hour",
+                  "axis": {
+                    "title": "Collision Hour"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(collision_count)",
+                  "axis": {
+                    "title": "Collision Count"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 15,
+            "width": 5,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "3dc95954",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## <span style=\"text-align:center;display:block\"><span style=\"font-family: Inconsolata;\">**Main Trend Section**</span></span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 14,
+            "width": 11,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "a333f6e1",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## <span style=\"text-align:center;display:block\"><span style=\"font-family:Inconsolata\">**Top KPI Row**</span></span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 11,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "e1e6e62c",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## <span style=\"text-align:center;display:block\"><span style=\"font-family:Inconsolata\">**Pattern and Risk Section**</span></span>\n",
+                "<p>&nbsp;</p>\n"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 21,
+            "width": 11,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "collision-by-day-of-week",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "1811e8ba",
+                  "fields": [
+                    {
+                      "name": "day_name",
+                      "expression": "`day_name`"
+                    },
+                    {
+                      "name": "sum(collision_count)",
+                      "expression": "SUM(`collision_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "title": "Collision by Day of Week",
+                "headerAlignment": "center"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "day_name",
+                  "axis": {
+                    "labelAngle": 0,
+                    "title": "Day"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "custom-order",
+                      "orderedValues": [
+                        "Monday",
+                        "Tuesday",
+                        "Wednesday",
+                        "Thursday",
+                        "Friday",
+                        "Saturday",
+                        "Sunday"
+                      ]
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(collision_count)",
+                  "axis": {
+                    "title": "Collision Count"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "day_name",
+                  "legend": {
+                    "hideTitle": true,
+                    "hide": false
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 22,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "collision-sever-1",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "8df9f6a3",
+                  "fields": [
+                    {
+                      "name": "vehicle_group",
+                      "expression": "`vehicle_group`"
+                    },
+                    {
+                      "name": "sum(collision_count)",
+                      "expression": "SUM(`collision_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "title": "Collision Severity by Vehicle Group",
+                "headerAlignment": "center"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "vehicle_group",
+                  "axis": {
+                    "hideTitle": false,
+                    "labelAngle": 45,
+                    "hideLabels": false,
+                    "title": "Vehicle Group"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "natural-order"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(collision_count)",
+                  "axis": {
+                    "title": "Collision Count"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 22,
+            "width": 5,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "cas1",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "48fdf9f3",
+                  "fields": [
+                    {
+                      "name": "casualty_severity_label",
+                      "expression": "`casualty_severity_label`"
+                    },
+                    {
+                      "name": "casualty_type",
+                      "expression": "`casualty_type`"
+                    },
+                    {
+                      "name": "sum(casualty_count)",
+                      "expression": "SUM(`casualty_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "title": "Casualties by Type and Severity",
+                "headerAlignment": "center"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "casualty_type",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(casualty_count)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "casualty_severity_label",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 28,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "top-lo",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "92a6932a",
+                  "fields": [
+                    {
+                      "name": "local_authority_code",
+                      "expression": "`local_authority_code`"
+                    },
+                    {
+                      "name": "sum(collision_count)",
+                      "expression": "SUM(`collision_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "title": "Top Local Authorities by Collision Count",
+                "headerAlignment": "center"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "local_authority_code",
+                  "axis": {
+                    "title": "Local Authority Code"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(collision_count)",
+                  "axis": {
+                    "title": "Collision Count"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 28,
+            "width": 5,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "affc368c",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## <span style=\"text-align:center;display:block\"><span style=\"font-family:Inconsolata\">**Data Quality Section**</span></span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 34,
+            "width": 11,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "data-quality-check-results",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "b17c1d4b",
+                  "fields": [
+                    {
+                      "name": "table_name",
+                      "expression": "`table_name`"
+                    },
+                    {
+                      "name": "check_name",
+                      "expression": "`check_name`"
+                    },
+                    {
+                      "name": "failed_records",
+                      "expression": "`failed_records`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Data Quality Check Results",
+                "headerAlignment": "center"
+              },
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "table_name",
+                    "displayName": "Table Name"
+                  },
+                  {
+                    "fieldName": "check_name",
+                    "displayName": "Checks"
+                  },
+                  {
+                    "fieldName": "failed_records",
+                    "displayName": "Failed Records"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 35,
+            "width": 9,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "b24e7a41",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"text-align:center;display:block\">**UK Road Safety Analytics Dashboard**<br>**Analysis of 2024 UK Department for Transport road collision, vehicle and casualty records using a Databricks Lakehouse architecture.**</span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 11,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "8f0d6588",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<p>&nbsp;</p>\n",
+                "\n",
+                "<span style=\"font-size:24px\">Data quality checks validate duplicate collision IDs, missing dates, missing coordinates, invalid counts, and unmatched vehicle/casualty records.</span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 35,
+            "width": 2,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "f6b6dd5a",
+      "displayName": "Global Filters",
+      "layout": [
+        {
+          "widget": {
+            "name": "severity",
+            "queries": [
+              {
+                "name": "dashboards/01f17474c40d1facbc4ca2fe584f8214/datasets/01f17476014e1040bdd51ec40ac2dd43_severity_label",
+                "query": {
+                  "datasetName": "a2afe99e",
+                  "fields": [
+                    {
+                      "name": "severity_label",
+                      "expression": "`severity_label`"
+                    },
+                    {
+                      "name": "severity_label_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f17474c40d1facbc4ca2fe584f8214/datasets/01f1747669541f8c8d3f2b0307270797_severity_label",
+                "query": {
+                  "datasetName": "30f24b1f",
+                  "fields": [
+                    {
+                      "name": "severity_label",
+                      "expression": "`severity_label`"
+                    },
+                    {
+                      "name": "severity_label_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f17474c40d1facbc4ca2fe584f8214/datasets/01f174796f181020ae4b4689b4bb6519_severity_label",
+                "query": {
+                  "datasetName": "8df9f6a3",
+                  "fields": [
+                    {
+                      "name": "severity_label",
+                      "expression": "`severity_label`"
+                    },
+                    {
+                      "name": "severity_label_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Severity"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "severity_label",
+                    "queryName": "dashboards/01f17474c40d1facbc4ca2fe584f8214/datasets/01f17476014e1040bdd51ec40ac2dd43_severity_label"
+                  },
+                  {
+                    "fieldName": "severity_label",
+                    "queryName": "dashboards/01f17474c40d1facbc4ca2fe584f8214/datasets/01f1747669541f8c8d3f2b0307270797_severity_label"
+                  },
+                  {
+                    "fieldName": "severity_label",
+                    "queryName": "dashboards/01f17474c40d1facbc4ca2fe584f8214/datasets/01f174796f181020ae4b4689b4bb6519_severity_label"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "vehicle-group",
+            "queries": [
+              {
+                "name": "dashboards/01f17474c40d1facbc4ca2fe584f8214/datasets/01f174796f181020ae4b4689b4bb6519_vehicle_group",
+                "query": {
+                  "datasetName": "8df9f6a3",
+                  "fields": [
+                    {
+                      "name": "vehicle_group",
+                      "expression": "`vehicle_group`"
+                    },
+                    {
+                      "name": "vehicle_group_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Vehicle Group"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "vehicle_group",
+                    "queryName": "dashboards/01f17474c40d1facbc4ca2fe584f8214/datasets/01f174796f181020ae4b4689b4bb6519_vehicle_group"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "local-authority-code",
+            "queries": [
+              {
+                "name": "dashboards/01f17474c40d1facbc4ca2fe584f8214/datasets/01f1747ac52f1385abf09e74eb8cb37b_local_authority_code",
+                "query": {
+                  "datasetName": "92a6932a",
+                  "fields": [
+                    {
+                      "name": "local_authority_code",
+                      "expression": "`local_authority_code`"
+                    },
+                    {
+                      "name": "local_authority_code_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Local Authority Code"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "local_authority_code",
+                    "queryName": "dashboards/01f17474c40d1facbc4ca2fe584f8214/datasets/01f1747ac52f1385abf09e74eb8cb37b_local_authority_code"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 1,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}

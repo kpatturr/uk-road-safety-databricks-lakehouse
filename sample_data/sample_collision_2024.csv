@@ -1,0 +1,101 @@
+collision_index,collision_year,collision_date,collision_hour,day_name,severity_label,number_of_vehicles,number_of_casualties,road_type_label,light_conditions_label,weather_conditions_label,road_surface_label,urban_or_rural_label,location_area_code
+2024010486807,2024,2024-01-01,1,Monday,Slight,2,1,Single carriageway,Darkness - lights lit,Fine no high winds,Dry,Urban,E09000007
+2024010486821,2024,2024-01-01,1,Monday,Slight,3,2,Slip road,Darkness - lights lit,Fine high winds,Wet or damp,Urban,E09000010
+2024010486824,2024,2024-01-01,2,Monday,Slight,2,1,Single carriageway,Darkness - lights lit,Other,Wet or damp,Urban,E09000016
+2024010486825,2024,2024-01-01,1,Monday,Slight,2,1,Single carriageway,Darkness - lights lit,Fine no high winds,Dry,Urban,E09000011
+2024010486828,2024,2024-01-01,0,Monday,Slight,1,1,Roundabout,Darkness - lights lit,Fine high winds,Wet or damp,Urban,E09000023
+2024010486831,2024,2024-01-01,2,Monday,Serious,1,1,Single carriageway,Darkness - lights lit,Fine no high winds,Dry,Urban,E09000011
+2024010486835,2024,2024-01-01,1,Monday,Slight,1,1,Dual carriageway,Darkness - lights lit,Other,Wet or damp,Urban,E09000022
+2024010486838,2024,2024-01-01,7,Monday,Slight,2,1,Single carriageway,Daylight,Fine no high winds,Wet or damp,Urban,E09000014
+2024010486841,2024,2024-01-01,2,Monday,Slight,1,2,Dual carriageway,Darkness - lighting unknown,Fine no high winds,Dry,Urban,E09000033
+2024010486851,2024,2024-01-01,7,Monday,Slight,2,1,Single carriageway,Darkness - lights lit,Fine no high winds,Dry,Urban,E09000012
+2024010486863,2024,2024-01-01,13,Monday,Slight,2,1,Roundabout,Daylight,Fine no high winds,Dry,Rural,E09000027
+2024010486866,2024,2024-01-01,7,Monday,Serious,2,2,Single carriageway,Daylight,Fine no high winds,Dry,Urban,E09000022
+2024010486871,2024,2024-01-01,12,Monday,Slight,1,1,Dual carriageway,Darkness - lights lit,Fine no high winds,Dry,Urban,E09000030
+2024010486874,2024,2024-01-01,14,Monday,Slight,1,1,Single carriageway,Daylight,Fine no high winds,Dry,Rural,E09000010
+2024010486880,2024,2024-01-01,10,Monday,Slight,2,1,Single carriageway,Daylight,Fine no high winds,Dry,Urban,E09000015
+2024010486886,2024,2024-01-01,14,Monday,Slight,2,1,Single carriageway,Daylight,Fine no high winds,Dry,Urban,E09000030
+2024010486897,2024,2024-01-01,17,Monday,Slight,2,1,Single carriageway,Darkness - lights lit,Raining no high winds,Wet or damp,Urban,E09000019
+2024010486898,2024,2024-01-01,16,Monday,Slight,2,3,Single carriageway,Darkness - lights lit,Raining no high winds,Wet or damp,Urban,E09000023
+2024010486900,2024,2024-01-01,14,Monday,Slight,1,1,Single carriageway,Daylight,Raining no high winds,Wet or damp,Urban,E09000010
+2024010486907,2024,2024-01-01,16,Monday,Slight,2,2,Single carriageway,Darkness - lights lit,Raining no high winds,Wet or damp,Urban,E09000025
+2024010486908,2024,2024-01-01,16,Monday,Slight,1,1,Single carriageway,Darkness - lights lit,Raining no high winds,Wet or damp,Urban,E09000010
+2024010486912,2024,2024-01-01,16,Monday,Slight,1,1,One way street,Darkness - lights unlit,Raining no high winds,Wet or damp,Urban,E09000033
+2024010486913,2024,2024-01-01,18,Monday,Slight,2,1,Single carriageway,Darkness - lights lit,Raining no high winds,Wet or damp,Urban,E09000004
+2024010486915,2024,2024-01-01,18,Monday,Slight,2,1,Roundabout,Darkness - lights lit,Fine no high winds,Wet or damp,Urban,E09000026
+2024010486916,2024,2024-01-01,12,Monday,Slight,2,1,Single carriageway,Daylight,Fine no high winds,Dry,Urban,E09000026
+2024010486917,2024,2024-01-01,17,Monday,Slight,2,1,Single carriageway,Darkness - lights lit,Raining no high winds,Wet or damp,Urban,E09000011
+2024010486920,2024,2024-01-01,17,Monday,Serious,2,1,Dual carriageway,Darkness - lights lit,Raining no high winds,Wet or damp,Urban,E09000005
+2024010486924,2024,2024-01-01,20,Monday,Slight,1,1,Single carriageway,Darkness - lights lit,Raining no high winds,Wet or damp,Urban,E09000026
+2024010486931,2024,2024-01-01,18,Monday,Slight,2,1,Dual carriageway,Darkness - lights lit,Raining no high winds,Wet or damp,Urban,E09000010
+2024010486936,2024,2024-01-01,19,Monday,Slight,1,1,Single carriageway,Darkness - lights lit,Raining no high winds,Wet or damp,Urban,E09000006
+2024010486941,2024,2024-01-01,22,Monday,Serious,1,1,Single carriageway,Darkness - lights lit,Raining no high winds,Wet or damp,Urban,E09000025
+2024010486949,2024,2024-01-01,21,Monday,Slight,2,2,Dual carriageway,Darkness - lights lit,Raining no high winds,Wet or damp,Urban,E09000025
+2024010486951,2024,2024-01-02,0,Tuesday,Serious,2,1,Single carriageway,Darkness - lights lit,Raining no high winds,Wet or damp,Rural,E09000010
+2024010486957,2024,2024-01-01,22,Monday,Serious,1,1,Single carriageway,Darkness - lights lit,Raining no high winds,Wet or damp,Urban,E09000003
+2024010486958,2024,2024-01-01,22,Monday,Slight,4,4,Single carriageway,Darkness - lights lit,Raining no high winds,Wet or damp,Urban,E09000011
+2024010486959,2024,2024-01-01,5,Monday,Slight,2,1,Single carriageway,Darkness - lights lit,Fine no high winds,Dry,Urban,E09000023
+2024010486964,2024,2024-01-02,5,Tuesday,Slight,2,1,Single carriageway,Darkness - lights lit,Fine no high winds,Dry,Urban,E09000022
+2024010486981,2024,2024-01-02,7,Tuesday,Slight,2,1,Roundabout,Daylight,Raining no high winds,Wet or damp,Urban,E09000018
+2024010486993,2024,2024-01-01,14,Monday,Slight,2,1,Dual carriageway,Daylight,Fine no high winds,Dry,Urban,E09000033
+2024010487004,2024,2024-01-02,8,Tuesday,Slight,1,1,Single carriageway,Daylight,Raining no high winds,Wet or damp,Urban,E09000033
+2024010487012,2024,2024-01-02,8,Tuesday,Serious,1,1,Single carriageway,Daylight,Raining no high winds,Wet or damp,Urban,E09000014
+2024010487020,2024,2024-01-02,13,Tuesday,Slight,2,1,Single carriageway,Daylight,Raining no high winds,Wet or damp,Urban,E09000017
+2024010487023,2024,2024-01-02,6,Tuesday,Serious,2,1,Roundabout,Darkness - lights lit,Raining no high winds,Wet or damp,Urban,E09000028
+2024010487036,2024,2024-01-02,12,Tuesday,Slight,1,1,Dual carriageway,Daylight,Raining no high winds,Wet or damp,Urban,E09000017
+2024010487037,2024,2024-01-02,8,Tuesday,Slight,1,1,Single carriageway,Daylight,Raining no high winds,Wet or damp,Urban,E09000004
+2024010487040,2024,2024-01-02,11,Tuesday,Slight,2,1,Single carriageway,Daylight,Raining high winds,Wet or damp,Urban,E09000005
+2024010487041,2024,2024-01-02,11,Tuesday,Slight,2,1,Single carriageway,Darkness - lights unlit,Raining high winds,Wet or damp,Urban,E09000018
+2024010487042,2024,2024-01-01,17,Monday,Slight,2,1,Single carriageway,Darkness - lights lit,Raining no high winds,Wet or damp,Urban,E09000015
+2024010487043,2024,2024-01-02,14,Tuesday,Slight,1,1,Single carriageway,Daylight,Raining high winds,Wet or damp,Urban,E09000028
+2024010487044,2024,2024-01-02,11,Tuesday,Slight,2,2,Single carriageway,Daylight,Other,Wet or damp,Urban,E09000021
+2024010487070,2024,2024-01-02,13,Tuesday,Slight,2,1,Single carriageway,Daylight,Unknown,Other / Missing,Urban,E09000009
+2024010487085,2024,2024-01-02,16,Tuesday,Slight,2,1,Unknown,Darkness - lights lit,Raining no high winds,Wet or damp,Urban,E09000003
+2024010487086,2024,2024-01-02,16,Tuesday,Slight,2,1,Single carriageway,Darkness - lights lit,Raining no high winds,Wet or damp,Urban,E09000027
+2024010487089,2024,2024-01-02,17,Tuesday,Serious,1,1,Single carriageway,Darkness - lights lit,Raining high winds,Wet or damp,Urban,E09000011
+2024010487092,2024,2024-01-02,13,Tuesday,Slight,2,1,Roundabout,Daylight,Unknown,Other / Missing,Urban,E09000016
+2024010487095,2024,2024-01-02,14,Tuesday,Slight,2,1,Single carriageway,Daylight,Raining high winds,Wet or damp,Urban,E09000032
+2024010487099,2024,2024-01-02,20,Tuesday,Slight,1,1,Single carriageway,Darkness - lights lit,Fine no high winds,Wet or damp,Urban,E09000031
+2024010487101,2024,2024-01-02,18,Tuesday,Slight,1,1,One way street,Daylight,Unknown,Dry,Urban,E09000009
+2024010487102,2024,2024-01-02,19,Tuesday,Slight,2,1,Single carriageway,Darkness - lights lit,Fine no high winds,Wet or damp,Rural,E09000031
+2024010487103,2024,2024-01-02,19,Tuesday,Serious,1,1,One way street,Darkness - lights lit,Fine high winds,Wet or damp,Urban,E09000007
+2024010487105,2024,2024-01-02,20,Tuesday,Slight,2,1,Dual carriageway,Darkness - lights lit,Other,Wet or damp,Urban,E09000010
+2024010487106,2024,2024-01-02,18,Tuesday,Slight,2,1,Single carriageway,Darkness - lights unlit,Fine high winds,Wet or damp,Urban,E09000020
+2024010487108,2024,2024-01-02,16,Tuesday,Serious,2,1,Single carriageway,Daylight,Fine high winds,Wet or damp,Urban,E09000012
+2024010487110,2024,2024-01-02,15,Tuesday,Slight,2,1,Dual carriageway,Darkness - lights lit,Raining high winds,Wet or damp,Urban,E09000011
+2024010487118,2024,2024-01-02,19,Tuesday,Serious,1,1,Single carriageway,Darkness - lights lit,Raining high winds,Wet or damp,Urban,E09000006
+2024010487128,2024,2024-01-03,1,Wednesday,Fatal,2,2,Single carriageway,Darkness - lights lit,Fine no high winds,Wet or damp,Urban,E09000032
+2024010487131,2024,2024-01-02,19,Tuesday,Slight,2,1,Single carriageway,Darkness - lighting unknown,Unknown,Dry,Urban,E09000006
+2024010487133,2024,2024-01-03,5,Wednesday,Slight,1,1,Single carriageway,Darkness - lights lit,Fine no high winds,Wet or damp,Urban,E09000010
+2024010487134,2024,2024-01-01,1,Monday,Slight,2,1,Single carriageway,Darkness - lights lit,Fine no high winds,Wet or damp,Urban,E09000033
+2024010487135,2024,2024-01-02,14,Tuesday,Slight,1,1,Dual carriageway,Daylight,Raining high winds,Wet or damp,Urban,E09000006
+2024010487143,2024,2024-01-01,7,Monday,Slight,2,1,One way street,Darkness - lights lit,Fine no high winds,Dry,Urban,E09000007
+2024010487160,2024,2024-01-03,10,Wednesday,Slight,1,1,Single carriageway,Daylight,Fine no high winds,Dry,Urban,E09000010
+2024010487161,2024,2024-01-03,7,Wednesday,Serious,2,1,Dual carriageway,Darkness - lighting unknown,Fine high winds,Wet or damp,Urban,E09000018
+2024010487163,2024,2024-01-03,10,Wednesday,Fatal,1,1,Single carriageway,Daylight,Fine high winds,Dry,Urban,E09000009
+2024010487169,2024,2024-01-02,18,Tuesday,Slight,2,1,Single carriageway,Darkness - lights lit,Fine no high winds,Wet or damp,Urban,E09000002
+2024010487170,2024,2024-01-03,10,Wednesday,Slight,1,1,Single carriageway,Daylight,Fine no high winds,Dry,Urban,E09000011
+2024010487180,2024,2024-01-03,11,Wednesday,Slight,2,2,Dual carriageway,Daylight,Raining no high winds,Wet or damp,Urban,E09000018
+2024010487183,2024,2024-01-03,10,Wednesday,Slight,2,1,Roundabout,Daylight,Fine no high winds,Dry,Urban,E09000030
+2024010487201,2024,2024-01-03,13,Wednesday,Serious,1,1,Single carriageway,Daylight,Fine no high winds,Wet or damp,Urban,E09000020
+2024010487204,2024,2024-01-03,7,Wednesday,Slight,1,1,Single carriageway,Darkness - lights lit,Fine no high winds,Wet or damp,Urban,E09000015
+2024010487205,2024,2024-01-03,13,Wednesday,Slight,2,1,Dual carriageway,Daylight,Fine no high winds,Dry,Urban,E09000028
+2024010487206,2024,2024-01-01,2,Monday,Slight,2,3,Unknown,Darkness - lighting unknown,Unknown,Other / Missing,Urban,E09000011
+2024010487207,2024,2024-01-03,13,Wednesday,Serious,1,1,Single carriageway,Daylight,Fine no high winds,Dry,Urban,E09000020
+2024010487210,2024,2024-01-03,12,Wednesday,Slight,2,1,Single carriageway,Daylight,Raining no high winds,Wet or damp,Urban,E09000033
+2024010487211,2024,2024-01-03,6,Wednesday,Slight,2,1,Single carriageway,Darkness - lights lit,Fine no high winds,Wet or damp,Urban,E09000022
+2024010487214,2024,2024-01-03,14,Wednesday,Slight,1,1,Slip road,Daylight,Other,Wet or damp,Urban,E09000024
+2024010487220,2024,2024-01-02,20,Tuesday,Serious,2,1,Roundabout,Darkness - lights lit,Raining no high winds,Wet or damp,Urban,E09000009
+2024010487223,2024,2024-01-03,14,Wednesday,Slight,2,1,Dual carriageway,Daylight,Fine no high winds,Wet or damp,Urban,E09000024
+2024010487224,2024,2024-01-03,14,Wednesday,Slight,1,1,Roundabout,Daylight,Raining no high winds,Wet or damp,Urban,E09000031
+2024010487226,2024,2024-01-03,14,Wednesday,Slight,2,1,Single carriageway,Daylight,Fine no high winds,Dry,Urban,E09000008
+2024010487232,2024,2024-01-03,15,Wednesday,Serious,1,1,Single carriageway,Darkness - lights lit,Other,Wet or damp,Urban,E09000030
+2024010487238,2024,2024-01-03,16,Wednesday,Slight,2,2,Single carriageway,Darkness - lights lit,Raining no high winds,Wet or damp,Rural,E09000010
+2024010487252,2024,2024-01-03,13,Wednesday,Slight,2,1,Unknown,Daylight,Fine no high winds,Dry,Urban,E09000020
+2024010487254,2024,2024-01-01,1,Monday,Serious,2,1,Single carriageway,Darkness - lights lit,Fine no high winds,Other / Missing,Urban,E09000027
+2024010487255,2024,2024-01-03,17,Wednesday,Slight,2,1,Single carriageway,Darkness - lights lit,Raining no high winds,Wet or damp,Urban,E09000012
+2024010487260,2024,2024-01-03,0,Wednesday,Slight,2,1,Single carriageway,Darkness - lighting unknown,Fine no high winds,Other / Missing,Urban,E09000032
+2024010487265,2024,2024-01-03,17,Wednesday,Slight,1,1,Single carriageway,Darkness - lights lit,Other,Wet or damp,Urban,E09000010
+2024010487266,2024,2024-01-03,18,Wednesday,Slight,2,1,Dual carriageway,Darkness - lights lit,Raining no high winds,Wet or damp,Urban,E09000012
+2024010487268,2024,2024-01-03,17,Wednesday,Slight,2,1,Single carriageway,Darkness - lights lit,Raining no high winds,Wet or damp,Urban,E09000028
+2024010487270,2024,2024-01-03,14,Wednesday,Slight,2,1,Single carriageway,Daylight,Raining no high winds,Wet or damp,Urban,E09000007

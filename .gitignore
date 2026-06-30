@@ -1,10 +1,17 @@
-# Raw data files
+# Ignore large/raw data folders
 data/
-*.csv
+raw_data/
+full_data/
+
+# Ignore large data formats
 *.xlsx
 *.parquet
 
-# Databricks / local temp
+# Ignore CSVs generally, but allow sample CSVs
+*.csv
+!sample_data/*.csv
+
+# Databricks/local temp
 .dbc
 .ipynb_checkpoints/
 __pycache__/
