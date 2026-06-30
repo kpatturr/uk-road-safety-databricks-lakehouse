@@ -1,0 +1,18 @@
+# Raw data files
+data/
+*.csv
+*.xlsx
+*.parquet
+
+# Databricks / local temp
+.dbc
+.ipynb_checkpoints/
+__pycache__/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+*.token
