@@ -40,27 +40,34 @@ Databricks SQL Dashboard
 
 The raw layer contains uploaded CSV files as Databricks tables:
 
+``` text
 raw_collisions_2024
 raw_vehicles_2024
 raw_casualties_2024
 Bronze Layer
+```
 
 ## The Bronze layer stores raw data with ingestion metadata:
 
+``` text
 bronze_collisions
 bronze_vehicles
 bronze_casualties
 Silver Layer
+```
 
 ## The Silver layer standardises data types, cleans fields, creates labels, and prepares analysis-ready tables:
 
+``` text
 silver_collisions
 silver_vehicles
 silver_casualties
 Gold Layer
+```
 
 ## The Gold layer contains dashboard-ready analytical tables:
 
+``` text
 gold_kpi_summary
 gold_monthly_collision_trend
 gold_time_patterns
@@ -69,9 +76,11 @@ gold_casualty_analysis
 gold_location_risk
 gold_data_quality_results
 Dashboard
+```
 
 ## The Databricks dashboard includes:
 
+``` text
 Total collisions
 Total casualties
 Vehicles involved
@@ -84,6 +93,7 @@ Casualties by type and severity
 Top local authorities by collision count
 Data quality check results
 Data Quality Checks
+```
 
 ## The project includes checks for:
 
