@@ -32,3 +32,103 @@ Silver Cleaned Tables
 Gold Analytics Tables
    ↓
 Databricks SQL Dashboard
+```
+
+# Lakehouse Layers
+
+## Raw Layer
+
+The raw layer contains uploaded CSV files as Databricks tables:
+
+raw_collisions_2024
+raw_vehicles_2024
+raw_casualties_2024
+Bronze Layer
+
+## The Bronze layer stores raw data with ingestion metadata:
+
+bronze_collisions
+bronze_vehicles
+bronze_casualties
+Silver Layer
+
+## The Silver layer standardises data types, cleans fields, creates labels, and prepares analysis-ready tables:
+
+silver_collisions
+silver_vehicles
+silver_casualties
+Gold Layer
+
+## The Gold layer contains dashboard-ready analytical tables:
+
+gold_kpi_summary
+gold_monthly_collision_trend
+gold_time_patterns
+gold_vehicle_risk
+gold_casualty_analysis
+gold_location_risk
+gold_data_quality_results
+Dashboard
+
+## The Databricks dashboard includes:
+
+Total collisions
+Total casualties
+Vehicles involved
+Fatal and serious collisions
+Monthly collision trend by severity
+Collision severity distribution
+Collisions by hour and day of week
+Vehicle group risk
+Casualties by type and severity
+Top local authorities by collision count
+Data quality check results
+Data Quality Checks
+
+## The project includes checks for:
+
+``` text
+Duplicate collision IDs
+Missing collision dates
+Missing latitude or longitude
+Invalid casualty counts
+Invalid vehicle counts
+Vehicle records without matching collision records
+Casualty records without matching collision records
+Skills Demonstrated
+Databricks SQL
+Delta Lake
+Lakehouse architecture
+Bronze / Silver / Gold data modelling
+Data cleaning
+SQL transformations
+Data quality checks
+Dashboarding
+Multi-table analytical modelling
+```
+
+## Repository Structure
+
+``` text
+uk-road-safety-databricks-lakehouse/
+│
+├── sql/
+│   ├── 00_setup.sql
+│   ├── 01_create_bronze_tables.sql
+│   ├── 02_create_silver_tables.sql
+│   ├── 03_create_gold_tables.sql
+│   ├── 04_data_quality_checks.sql
+│   └── 05_dashboard_queries.sql
+│
+├── dashboards/
+│   ├── uk_road_safety_dashboard.lvdash.json
+│   └── dashboard_screenshot.png
+│
+├── docs/
+│   ├── architecture_diagram.png
+│   ├── data_model.md
+│   └── project_summary.md
+│
+└── sample_data/
+    └── sample_collisions_2024.csv
+```
